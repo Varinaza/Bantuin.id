@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bantuin.id — Cleaning Service Kos Modern</title>
+  <meta name="description" content="Bantuin.id adalah jasa cleaning service kos modern untuk mahasiswa dan pekerja. Booking cleaning kamar kos, apartemen, dan deep cleaning dengan cepat dan terpercaya." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #60a5fa;
+      --primary-soft: #dbeafe;
+      --navy: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --soft: #f8fbff;
+      --border: #e2e8f0;
+      --success: #22c55e;
+      --gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
+      --shadow: 0 10px 40px rgba(15,23,42,.06);
+      --radius: 28px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    body::-webkit-scrollbar { width: 10px; }
+    body::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 999px; }
+
+    img { width: 100%; display: block; }
+    a { text-decoration: none; }
+
+    .container { width: min(1200px, 92%); margin: auto; }
+    section { padding: 110px 0; }
+
+    .section-header { text-align: center; margin-bottom: 75px; }
+    .section-header span {
+      display: inline-block; font-size: 13px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--primary); font-weight: 800; margin-bottom: 14px;
+    }
+    .section-header h2 { font-size: 54px; line-height: 1.1; letter-spacing: -2px; margin-bottom: 18px; }
+    .section-header p { max-width: 700px; margin: auto; color: var(--muted); line-height: 1.9; font-size: 17px; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; width: 100%; top: 0; z-index: 9999;
+      backdrop-filter: blur(18px); background: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      transition: all 0.3s ease; /* Transisi untuk efek scroll */
+    }
+
+    /* Class tambahan yang disuntikkan via JS saat discroll */
+    nav.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar { height: 86px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 30px; font-weight: 900; letter-spacing: -1px; color: var(--primary); }
+
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { color: var(--text); font-weight: 600; transition: .3s; position: relative; }
+    .nav-links a::after {
+      content: ''; position: absolute; width: 0%; height: 2px;
+      background: var(--primary); left: 0; bottom: -8px; transition: .3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* BUTTON */
+    .btn {
+      padding: 16px 30px; border-radius: 18px; border: none; font-weight: 700;
+      cursor: pointer; transition: .35s ease; display: inline-flex;
+      align-items: center; justify-content: center; gap: 10px; font-size: 15px;
+    }
+    .btn-primary { background: var(--gradient); color: white; box-shadow: 0 18px 35px rgba(37,99,235,.22); }
+    .btn-primary:hover { transform: translateY(-5px); }
+    .btn-secondary { background: white; color: var(--navy); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #f8fafc; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;
+      background: radial-gradient(circle at top left, #dbeafe 0%, transparent 30%),
+                  radial-gradient(circle at bottom right, #bfdbfe 0%, transparent 28%), white;
+    }
+    .blur { position: absolute; width: 500px; height: 500px; background: #60a5fa; filter: blur(140px); opacity: .12; z-index: 0; }
+    .blur.one { top: -120px; left: -120px; }
+    .blur.two { right: -100px; bottom: -120px; }
+    
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,.7);
+      backdrop-filter: blur(10px); border: 1px solid #dbeafe; padding: 12px 18px;
+      border-radius: 999px; color: var(--primary); font-weight: 700; margin-bottom: 28px; box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 78px; line-height: 1.03; letter-spacing: -4px; margin-bottom: 24px; }
+    .hero p { font-size: 18px; line-height: 1.9; color: var(--muted); max-width: 620px; margin-bottom: 38px; }
+    .hero-buttons { display: flex; gap: 16px; margin-bottom: 50px; }
+    .hero-stats { display: flex; gap: 45px; }
+    .hero-stats h3 { font-size: 34px; margin-bottom: 6px; }
+    .hero-stats p { margin: 0; font-size: 14px; }
+    .hero-image { position: relative; }
+    .hero-image img { height: 720px; object-fit: cover; border-radius: 40px; box-shadow: 0 35px 80px rgba(15,23,42,.14); }
+    
+    .floating-card {
+      position: absolute; background: rgba(255,255,255,.88); backdrop-filter: blur(12px);
+      padding: 18px 24px; border-radius: 22px; box-shadow: var(--shadow); animation: float 4s ease-in-out infinite;
+    }
+    .floating-card.top { top: 30px; left: -40px; }
+    .floating-card.bottom { bottom: 30px; right: -30px; }
+    .floating-card h4 { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+    .floating-card strong { color: var(--primary); font-size: 24px; }
+
+    @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0); } }
+
+    /* TRUST */
+    .trust { padding: 35px 0; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; background: white; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: center; text-align: center; }
+    .trust-item { color: #94a3b8; font-weight: 700; font-size: 18px; }
+
+    /* SERVICES */
+    .services { background: var(--soft); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+    .service-card {
+      background: white; border-radius: 32px; overflow: hidden; border: 1px solid #f1f5f9;
+      transition: .45s; box-shadow: 0 10px 40px rgba(15,23,42,.04);
+    }
+    .service-card:hover { transform: translateY(-12px); box-shadow: 0 30px 60px rgba(15,23,42,.08); }
+    .service-image { overflow: hidden; height: 240px; }
+    .service-image img { height: 100%; object-fit: cover; transition: .6s; }
+    .service-card:hover img { transform: scale(1.08); }
+    .service-content { padding: 34px; }
+    .service-icon {
+      width: 58px; height: 58px; border-radius: 18px; background: #eff6ff; display: flex;
+      align-items: center; justify-content: center; color: var(--primary); margin-bottom: 22px;
+    }
+    .service-content h3 { font-size: 24px; margin-bottom: 14px; }
+    .service-content p { color: var(--muted); line-height: 1.9; }
+
+    /* HOW IT WORKS */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+    .step-card { position: relative; background: white; border-radius: 30px; padding: 40px; border: 1px solid #f1f5f9; box-shadow: var(--shadow); transition: .35s; }
+    .step-card:hover { transform: translateY(-8px); }
+    .step-number {
+      width: 60px; height: 60px; border-radius: 18px; background: var(--gradient); color: white;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; margin-bottom: 24px;
+    }
+    .step-card p { color: var(--muted); line-height: 1.8; margin-top: 12px; }
+
+    /* FEATURES */
+    .features { background: var(--soft); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+    .feature-card { background: white; border-radius: 28px; padding: 38px; border: 1px solid #f1f5f9; transition: .35s; box-shadow: var(--shadow); }
+    .feature-card:hover { transform: translateY(-8px); }
+    .feature-card i { width: 40px; height: 40px; color: var(--primary); margin-bottom: 22px; }
+    .feature-card h3 { margin-bottom: 14px; font-size: 22px; }
+    .feature-card p { color: var(--muted); line-height: 1.8; }
+
+    /* BEFORE AFTER */
+    .before-after-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+    .before-card { overflow: hidden; border-radius: 30px; position: relative; box-shadow: var(--shadow); }
+    .before-card img { height: 420px; object-fit: cover; transition: .6s; }
+    .before-card:hover img { transform: scale(1.06); }
+    .before-label { position: absolute; top: 22px; left: 22px; background: white; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+
+    /* PRICING */
+    .pricing { background: var(--soft); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+    .pricing-card { position: relative; background: white; padding: 42px; border-radius: 34px; border: 1px solid #f1f5f9; box-shadow: var(--shadow); transition: .4s; }
+    .pricing-card:hover { transform: translateY(-10px); }
+    .popular { border: 2px solid var(--primary); transform: scale(1.03); }
+    .tag { position: absolute; top: 24px; right: 24px; background: var(--gradient); color: white; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .price { font-size: 58px; font-weight: 900; color: var(--primary); letter-spacing: -2px; margin: 12px 0 20px; }
+    .old-price { text-decoration: line-through; color: #94a3b8; }
+    .pricing-card ul { list-style: none; margin: 30px 0; }
+    .pricing-card ul li { margin-bottom: 16px; color: var(--text); }
+
+    /* TESTIMONI & GALLERY */
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+    .testimonial-card { background: white; border-radius: 32px; padding: 36px; border: 1px solid #f1f5f9; box-shadow: var(--shadow); }
+    .testimonial-top { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+    .testimonial-top img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+    .stars { color: #facc15; margin-top: 6px; }
+    .testimonial-card p { color: var(--muted); line-height: 1.9; }
+
+    .gallery { background: var(--soft); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .gallery-grid img { height: 320px; object-fit: cover; border-radius: 30px; transition: .5s; box-shadow: var(--shadow); }
+    .gallery-grid img:hover { transform: scale(1.03); }
+
+    /* FAQ */
+    .faq-grid { display: grid; gap: 20px; max-width: 900px; margin: auto; }
+    .faq-item { background: white; border-radius: 24px; padding: 28px; border: 1px solid #f1f5f9; box-shadow: var(--shadow); }
+    .faq-item h3 { margin-bottom: 10px; }
+    .faq-item p { color: var(--muted); line-height: 1.8; }
+
+    /* CONTACT & FORM */
+    .contact { background: linear-gradient(135deg, #eff6ff, #ffffff); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .contact-info h2 { font-size: 56px; line-height: 1.1; margin-bottom: 22px; }
+    .contact-info p { color: var(--muted); line-height: 1.9; margin-bottom: 32px; }
+    .contact-box { display: flex; gap: 18px; margin-bottom: 20px; align-items: center; }
+    .contact-icon { width: 52px; height: 52px; border-radius: 18px; background: white; display: flex; align-items: center; justify-content: center; color: var(--primary); box-shadow: var(--shadow); }
+    
+    form { background: white; padding: 40px; border-radius: 34px; box-shadow: 0 20px 60px rgba(15,23,42,.08); border: 1px solid #f1f5f9; }
+    .form-group { margin-bottom: 18px; }
+    input, textarea { width: 100%; padding: 18px; border-radius: 18px; border: 1px solid #e2e8f0; font-family: 'Inter'; outline: none; transition: .3s; }
+    input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,.1); }
+    textarea { resize: none; height: 140px; }
+
+    /* CTA */
+    .cta { position: relative; overflow: hidden; }
+    .cta-box { position: relative; background: var(--gradient); border-radius: 42px; padding: 100px; text-align: center; overflow: hidden; }
+    .cta-box::before { content: ''; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: rgba(255,255,255,.12); top: -100px; right: -80px; }
+    .cta-box h2 { color: white; font-size: 62px; line-height: 1.1; margin-bottom: 24px; position: relative; }
+    .cta-box p { color: #dbeafe; line-height: 1.9; font-size: 18px; margin-bottom: 36px; position: relative; }
+
+    /* FOOTER */
+    footer { background: var(--navy); padding: 90px 0 40px; color: white; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+    footer h4 { margin-bottom: 20px; font-size: 18px; }
+    footer p, footer a { color: #cbd5e1; line-height: 2; transition: 0.3s; }
+    footer a:hover { color: var(--primary-light); }
+    .copyright { border-top: 1px solid rgba(255,255,255,.08); padding-top: 30px; text-align: center; color: #94a3b8; }
+
+    /* FLOAT WA */
+    .wa {
+      position: fixed; bottom: 24px; right: 24px; width: 70px; height: 70px; border-radius: 50%;
+      background: #25d366; color: white; display: flex; align-items: center; justify-content: center;
+      z-index: 9999; box-shadow: 0 20px 40px rgba(37,211,102,.35); animation: pulse 2.2s infinite;
+    }
+    .wa:hover { background: #20ba59; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,.45); }
+      70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    /* MOBILE & HAMBURGER MENU */
+    .menu-toggle { display: none; cursor: pointer; color: var(--primary); }
+
+    @media(max-width:980px) {
+      section { padding: 90px 0; }
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 140px; }
+      .hero h1 { font-size: 56px; }
+      .hero-image img { height: 520px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cta-box { padding: 60px 30px; }
+      .cta-box h2 { font-size: 44px; }
+
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: flex; flex-direction: column; position: absolute; top: 86px; left: -100%; width: 100%;
+        background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); padding: 30px 20px;
+        transition: 0.4s ease-in-out; box-shadow: 0 20px 40px rgba(0,0,0,0.05); border-bottom: 1px solid var(--border);
+      }
+      .nav-links.active { left: 0; }
+      .nav-links a::after { display: none; }
+      .nav-links a { font-size: 18px; padding: 10px 0; width: 100%; }
+    }
+
+    @media(max-width:640px) {
+      .section-header h2 { font-size: 38px; }
+      .hero h1 { font-size: 46px; }
+      .hero-buttons { flex-direction: column; }
+      .hero-stats { flex-wrap: wrap; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .contact-info h2 { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+      <div class="container navbar">
+        <div class="logo">Bantuin.id</div>
+        <div class="nav-links" id="nav-menu">
+          <a href="#home">Home</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#harga">Harga</a>
+          <a href="#testimoni">Testimoni</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact" class="btn btn-primary">Pesan Sekarang</a>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+          <i data-lucide="menu"></i>
+        </div>
+      </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="blur one"></div>
+    <div class="blur two"></div>
+    <div class="container hero-grid">
+      <div data-aos="fade-right">
+        <div class="badge">✨ Diskon 25% Untuk Booking Pertama</div>
+        <h1>Kos Bersih Tanpa Ribet</h1>
+        <p>Bantuin.id siap membantu cleaning service kos, apartemen, dan kamar mahasiswa dengan cepat, aman, terpercaya, dan nyaman seperti layanan startup modern masa kini.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Booking Sekarang</a>
+          <a href="#harga" class="btn btn-secondary">Lihat Promo</a>
+        </div>
+        <div class="hero-stats">
+          <div><h3>1.2K+</h3><p>Kamar Dibersihkan</p></div>
+          <div><h3>4.9★</h3><p>Rating Customer</p></div>
+          <div><h3>100K</h3><p>Harga Mulai</p></div>
+        </div>
+      </div>
+      <div class="hero-image" data-aos="fade-left">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop" alt="Cleaning Service">
+        <div class="floating-card top"><h4>Promo Hari Ini</h4><strong>25% OFF</strong></div>
+        <div class="floating-card bottom"><h4>Mulai Dari</h4><strong>100K</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">Trusted Cleaning</div>
+        <div class="trust-item">Fast Response</div>
+        <div class="trust-item">Premium Service</div>
+        <div class="trust-item">Modern Startup</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="layanan">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span>Layanan</span>
+        <h2>Solusi Cleaning Modern & Profesional</h2>
+        <p>Layanan cleaning service premium untuk mahasiswa, pekerja, dan apartemen modern.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-aos="fade-up">
+          <div class="service-image">
+            <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=1200&auto=format&fit=crop" alt="Cuci Kamar Kos">
+          </div>
+          <div class="service-content">
+            <div class="service-icon"><i data-lucide="sparkles"></i></div>
+            <h3>Cleaning Kamar Kos</h3>
+            <p>Pembersihan kamar kos secara cepat, rapi, dan nyaman untuk aktivitas harian.</p>
+          </div>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-image">
+            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1200&auto=format&fit=crop" alt="Deep Cleaning">
+          </div>
+          <div class="service-content">
+            <div class="service-icon"><i data-lucide="brush-cleaning"></i></div>
+            <h3>Deep Cleaning</h3>
+            <p>Pembersihan menyeluruh hingga sudut ruangan dengan hasil premium dan higienis.</p>
+          </div>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-image">
+            <img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?q=80&w=1200&auto=format&fit=crop" alt="Cuci Kamar Mandi">
+          </div>
+          <div class="service-content">
+            <div class="service-icon"><i data-lucide="bath"></i></div>
+            <h3>Cuci Kamar Mandi</h3>
+            <p>Kamar mandi bersih, wangi, bebas noda, dan higienis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span>Cara Kerja</span>
+        <h2>Booking Hanya Dalam 4 Langkah</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" data-aos="fade-up"><div class="step-number">1</div><h3>Pilih Layanan</h3><p>Tentukan layanan cleaning sesuai kebutuhan kamar kamu.</p></div>
+        <div class="step-card" data-aos="fade-up" data-aos-delay="100"><div class="step-number">2</div><h3>Tentukan Jadwal</h3><p>Pilih waktu cleaning yang paling nyaman untukmu.</p></div>
+        <div class="step-card" data-aos="fade-up" data-aos-delay="200"><div class="step-number">3</div><h3>Tim Datang</h3><p>Staff profesional datang tepat waktu ke lokasi.</p></div>
+        <div class="step-card" data-aos="fade-up" data-aos-delay="300"><div class="step-number">4</div><h3>Kos Bersih</h3><p>Nikmati kamar kos bersih, wangi, dan lebih nyaman.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <div class="section-header">
+        <span>Keunggulan</span>
+        <h2>Kenapa Memilih Bantuin.id?</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><i data-lucide="shield-check"></i><h3>Staff Terpercaya</h3><p>Tim profesional dengan SOP kerja modern dan aman.</p></div>
+        <div class="feature-card"><i data-lucide="smartphone"></i><h3>Booking Mudah</h3><p>Booking online praktis hanya dalam beberapa klik.</p></div>
+        <div class="feature-card"><i data-lucide="clock-3"></i><h3>Tepat Waktu</h3><p>Datang sesuai jadwal tanpa membuat customer menunggu.</p></div>
+        <div class="feature-card"><i data-lucide="badge-dollar-sign"></i><h3>Harga Transparan</h3><p>Tidak ada biaya tersembunyi dan jelas sejak awal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span>Before After</span>
+        <h2>Perubahan yang Terlihat Nyata</h2>
+      </div>
+      <div class="before-after-grid">
+        <div class="before-card">
+          <div class="before-label">Before</div>
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop" alt="Kondisi Sebelum">
+        </div>
+        <div class="before-card">
+          <div class="before-label">After</div>
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="Kondisi Sesudah">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="harga">
+    <div class="container">
+      <div class="section-header">
+        <span>Pricing</span>
+        <h2>Paket Harga Terbaik</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Basic Cleaning</h3>
+          <div class="old-price">Rp130.000</div>
+          <div class="price">100K</div>
+          <ul>
+            <li>✔ Cleaning dasar kamar kos</li>
+            <li>✔ Durasi 1–2 jam</li>
+            <li>✔ Cocok untuk kamar kecil</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Pesan Sekarang</a>
+        </div>
+        <div class="pricing-card popular">
+          <div class="tag">BEST SELLER</div>
+          <h3>Deep Cleaning</h3>
+          <div class="old-price">Rp200.000</div>
+          <div class="price">150K</div>
+          <ul>
+            <li>✔ Kamar + kamar mandi</li>
+            <li>✔ Deep sanitizing</li>
+            <li>✔ Pembersihan menyeluruh</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Pesan Sekarang</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Premium Package</h3>
+          <div class="old-price">Rp260.000</div>
+          <div class="price">200K</div>
+          <ul>
+            <li>✔ Full service cleaning</li>
+            <li>✔ Bonus laundry ringan</li>
+            <li>✔ Priority service</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Pesan Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimoni">
+    <div class="container">
+      <div class="section-header">
+        <span>Review</span>
+        <h2>Apa Kata Customer?</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Reviewer">
+            <div><h3>Shinta Aulia</h3><div class="stars">★★★★★</div></div>
+          </div>
+          <p>“Kamar jadi jauh lebih nyaman dan wangi. Booking gampang dan hasilnya sangat memuaskan.”</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Reviewer">
+            <div><h3>Raka Pratama</h3><div class="stars">★★★★★</div></div>
+          </div>
+          <p>“Worth it banget buat anak kos sibuk. Tim datang tepat waktu dan hasilnya premium.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span>Gallery</span>
+        <h2>Hasil Cleaning Modern</h2>
+      </div>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="Gallery">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span>FAQ</span>
+        <h2>Pertanyaan Umum</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item"><h3>Apakah bisa booking mendadak?</h3><p>Ya, selama slot jadwal masih tersedia.</p></div>
+        <div class="faq-item"><h3>Apakah membawa alat sendiri?</h3><p>Semua alat cleaning sudah kami siapkan.</p></div>
+        <div class="faq-item"><h3>Area layanan dimana saja?</h3><p>Kami melayani area kos dan apartemen kota besar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span style="color:var(--primary);font-weight:800;letter-spacing:.1em;text-transform:uppercase;">Contact</span>
+        <h2>Hubungi Kami</h2>
+        <p>Booking cleaning service lebih mudah bersama Bantuin.id.</p>
+        <div class="contact-box">
+          <div class="contact-icon"><i data-lucide="phone"></i></div>
+          <div><strong>WhatsApp</strong><p>+62 877-7756-6496</p></div>
+        </div>
+        <div class="contact-box">
+          <div class="contact-icon"><i data-lucide="map-pin"></i></div>
+          <div><strong>Lokasi</strong><p>Malang, Indonesia</p></div>
+        </div>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <input type="text" id="namaInput" placeholder="Nama Lengkap" required>
+        </div>
+        <div class="form-group">
+          <input type="number" id="waInput" placeholder="Nomor WhatsApp" required>
+        </div>
+        <div class="form-group">
+          <textarea id="detailInput" placeholder="Detail Pesanan (Contoh: Deep cleaning kos daerah Suhat untuk besok pagi)" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          Kirim Booking
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Siap Tinggal di Kos yang Bersih?</h2>
+        <p>Booking sekarang dan nikmati promo diskon 25% untuk pengguna baru.</p>
+        <a href="#contact" class="btn btn-secondary">Booking Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo">Bantuin.id</div>
+          <p style="margin-top:20px;">Solusi cleaning service modern untuk mahasiswa, pekerja, dan apartemen.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p>
+            <a href="#home">Home</a><br>
+            <a href="#layanan">Layanan</a><br>
+            <a href="#harga">Harga</a>
+          </p>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <p>
+            <a href="#faq">FAQ</a><br>
+            <a href="https://wa.me/6287777566496?text=Halo%20Bantuin.id,%20saya%20butuh%20bantuan." target="_blank">Chat Admin</a><br>
+            <a href="#">Help Center</a>
+          </p>
+        </div>
+        <div>
+          <h4>Social Media</h4>
+          <p>
+            <a href="#">Instagram</a><br>
+            <a href="#">TikTok</a><br>
+            <a href="#">WhatsApp</a>
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 Bantuin.id — All Rights Reserved
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/6287777566496?text=Halo%20Bantuin.id,%20saya%20tertarik%20dengan%20layanan%20cleaning-nya." target="_blank" class="wa" aria-label="Chat WhatsApp">
+    <i data-lucide="message-circle"></i>
+  </a>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    lucide.createIcons();
+
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+
+    // 1. Logika Efek Scroll pada Navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // 2. Logika Mobile Menu
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    mobileMenu.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // 3. Kirim Data Form ke WhatsApp
+    const bookingForm = document.getElementById('bookingForm');
+    bookingForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById('namaInput').value;
+      const wa = document.getElementById('waInput').value;
+      const detail = document.getElementById('detailInput').value;
+
+      const nomorAdmin = "6287777566496"; 
+      const pesan = `Halo Bantuin.id! Saya ingin booking layanan cleaning.%0A%0A*Nama:* ${nama}%0A*No WA:* ${wa}%0A*Detail Pesanan:* ${detail}%0A%0AMohon info jadwal yang tersedia. Terima kasih!`;
+
+      // PERBAIKAN: Penulisan URL WhatsApp agar tidak terduplikasi nomornya
+      window.open(`https://wa.me/${nomorAdmin}?text=${pesan}`, '_blank');
+      
+      bookingForm.reset();
+    });
+  </script>
+
+</body>
+</html>
